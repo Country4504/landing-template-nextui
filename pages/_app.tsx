@@ -20,7 +20,8 @@ const darkTheme = createTheme({
 function MyApp({Component, pageProps}: AppProps) {
    return (
       <NextThemesProvider
-         defaultTheme="system"
+         defaultTheme="dark"
+         forcedTheme="dark"
          attribute="class"
          value={{
             light: lightTheme.className,
