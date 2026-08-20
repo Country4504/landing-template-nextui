@@ -3,20 +3,11 @@ import React from 'react';
 import {Box} from '../styles/box';
 import {Flex} from '../styles/flex';
 
-const partners = [
-   '奇安信',
-   '深信服',
-   '启明星辰',
-   '绿盟科技',
-   '天融信',
-   '安恒信息',
-   '华为云',
-   '阿里云',
-   '腾讯云',
-   'AWS',
-   'Azure',
-   'IBM',
-];
+const caseSlots = Array.from({length: 12}, (_, i) => ({
+   id: i + 1,
+   src: `/cases/case-${String(i + 1).padStart(2, '0')}.svg`,
+   alt: `案例 Logo ${String(i + 1).padStart(2, '0')}`,
+}));
 
 export const Trusted = () => {
    return (
@@ -41,6 +32,9 @@ export const Trusted = () => {
                   gap: '$3',
                   textAlign: 'center',
                   mb: '$10',
+                  '@md': {
+                     mb: '$12',
+                  },
                }}
             >
                <Text
@@ -52,83 +46,76 @@ export const Trusted = () => {
                      fontSize: '$sm',
                   }}
                >
-                  OUR PARTNERS
+                  SUCCESS CASES
                </Text>
-               <Text h3 css={{color: '#ffffff', fontWeight: '$bold'}}>
-                  合作伙伴
+               <Text h2 css={{color: '#ffffff', fontWeight: '$bold'}}>
+                  成功案例
                </Text>
                <Text
                   css={{
                      color: '#8aa1c1',
                      maxWidth: '640px',
                      fontSize: '$sm',
+                     lineHeight: '1.7',
+                     '@md': {
+                        fontSize: '$md',
+                     },
                   }}
                   span
                >
-                  与国内外主流安全厂商、云服务商保持深度合作
+                  已为各行业头部客户提供信息安全建设与运营服务
                </Text>
             </Flex>
 
             <Box
                css={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))',
-                  gap: '$3',
+                  gridTemplateColumns: 'repeat(2, 1fr)',
+                  gap: '$4',
                   '@sm': {
-                     gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
+                     gridTemplateColumns: 'repeat(3, 1fr)',
+                  },
+                  '@md': {
+                     gridTemplateColumns: 'repeat(4, 1fr)',
+                     gap: '$5',
                   },
                }}
             >
-               {partners.map((p) => (
+               {caseSlots.map((slot) => (
                   <Flex
-                     key={p}
+                     key={slot.id}
                      align="center"
                      justify="center"
                      css={{
-                        'padding': '$5 $3',
+                        'padding': '$5',
                         'backgroundColor': '#0a1426',
                         'border': '1px solid #1e3a5f',
                         'borderRadius': '$md',
-                        'minHeight': '64px',
+                        'minHeight': '110px',
                         'transition': 'all 0.2s ease',
-                        '@sm': {
-                           padding: '$6 $4',
-                           minHeight: '80px',
+                        '@md': {
+                           padding: '$6',
+                           minHeight: '130px',
                         },
                         '&:hover': {
                            borderColor: '#3b82f6',
                            backgroundColor: '#0f1c33',
+                           transform: 'translateY(-2px)',
                         },
                      }}
                   >
-                     <Text
-                        span
-                        css={{
-                           color: '#e6edf7',
-                           fontWeight: '$semibold',
-                           fontSize: '$md',
-                           letterSpacing: '0.05em',
-                           textAlign: 'center',
+                     <img
+                        src={slot.src}
+                        alt={slot.alt}
+                        style={{
+                           maxWidth: '100%',
+                           maxHeight: '80px',
+                           objectFit: 'contain',
                         }}
-                     >
-                        {p}
-                     </Text>
+                     />
                   </Flex>
                ))}
             </Box>
-
-            <Text
-               span
-               css={{
-                  display: 'block',
-                  textAlign: 'center',
-                  color: '#8aa1c1',
-                  fontSize: '$xs',
-                  mt: '$6',
-               }}
-            >
-               * 部分合作伙伴展示，排名不分先后
-            </Text>
          </Box>
       </Box>
    );

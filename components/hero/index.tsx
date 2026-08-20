@@ -96,7 +96,8 @@ export const Hero = () => {
                   {' '}
                   云网端三位一体{' '}
                </Text>
-               的安全防御体系
+               <br />
+               安全防御体系
             </Text>
 
             <Text

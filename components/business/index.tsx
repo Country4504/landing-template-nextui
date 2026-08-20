@@ -5,10 +5,6 @@ import {Flex} from '../styles/flex';
 
 const businesses = [
    {
-      title: '信息安全解决方案',
-      desc: '整体规划、分步建设，覆盖安全管理与技术体系',
-   },
-   {
       title: '信息安全咨询服务',
       desc: '等级保护、风险评估、管理体系咨询',
    },
@@ -105,7 +101,7 @@ export const Business = () => {
                   }}
                   span
                >
-                  九大核心业务方向，覆盖企业信息安全建设的各个维度
+                  八大核心业务方向，覆盖企业信息安全建设的各个维度
                </Text>
             </Flex>
 
