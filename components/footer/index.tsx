@@ -4,236 +4,182 @@ import {AcmeLogo} from '../navbar/logo';
 import {Box} from '../styles/box';
 import {Flex} from '../styles/flex';
 
+const linkGroups = [
+   {
+      title: '服务',
+      links: [
+         '网络安全',
+         '数据安全',
+         '应用安全',
+         '终端安全',
+         '容灾备份',
+      ],
+   },
+   {
+      title: '解决方案',
+      links: [
+         '云安全',
+         '数据安全',
+         '应用安全',
+         '网络安全',
+         '终端安全',
+      ],
+   },
+   {
+      title: '关于',
+      links: ['关于我们', '合作伙伴', '成功案例', '加入我们'],
+   },
+];
+
 export const Footer = () => {
    return (
-      <Flex
+      <Box
+         as={'footer'}
          css={{
-            py: '$20',
-            px: '$6',
+            'px': '$6',
+            'py': '$14',
+            'backgroundColor': '#050b18',
+            'borderTop': '1px solid #1e3a5f',
+            '& a': {
+               color: '#8aa1c1',
+               transition: 'color 0.2s ease',
+            },
+            '& a:hover': {
+               color: '#60a5fa',
+            },
+            '@md': {
+               px: '$20',
+               py: '$20',
+            },
          }}
       >
-         <Box as={'footer'} css={{width: '100%'}}>
+         <Box css={{maxWidth: '1200px', margin: '0 auto'}}>
             <Flex
-               justify={'center'}
-               wrap={'wrap'}
-               align={'center'}
                css={{
-                  'gap': '$10',
-                  '&  ul': {
-                     margin: 0,
-                  },
-                  '@sm': {},
+                  gap: '$10',
+                  wrap: 'wrap',
+                  justifyContent: 'space-between',
                }}
             >
                <Flex
-                  css={{gap: '$5', w: '250px'}}
-                  direction={'column'}
-                  align={'center'}
+                  css={{
+                     flexDirection: 'column',
+                     gap: '$4',
+                     maxWidth: '360px',
+                  }}
                >
                   <AcmeLogo />
-                  <Box as={'ul'} css={{gap: '$5', listStyle: 'none'}}>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           First Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Second Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Third Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Forth Link
-                        </Text>
-                     </Box>
-                  </Box>
+                  <Text
+                     span
+                     css={{
+                        color: '#ffffff',
+                        fontWeight: '$semibold',
+                        fontSize: '$md',
+                     }}
+                  >
+                     深圳市辉锐信息科技有限公司
+                  </Text>
+                  <Text
+                     span
+                     css={{
+                        color: '#8aa1c1',
+                        fontSize: '$sm',
+                        lineHeight: '1.7',
+                     }}
+                  >
+                     长期致力于企业信息安全管理体系与技术架构建设，提供从咨询、方案、运营到人才培养的一站式服务。
+                  </Text>
                </Flex>
+
+               {linkGroups.map((g) => (
+                  <Flex
+                     key={g.title}
+                     css={{
+                        flexDirection: 'column',
+                        gap: '$3',
+                        minWidth: '140px',
+                     }}
+                  >
+                     <Text
+                        span
+                        css={{
+                           color: '#ffffff',
+                           fontWeight: '$semibold',
+                           fontSize: '$sm',
+                           letterSpacing: '0.1em',
+                        }}
+                     >
+                        {g.title}
+                     </Text>
+                     {g.links.map((l) => (
+                        <a key={l} href="#" style={{fontSize: '0.875rem'}}>
+                           {l}
+                        </a>
+                     ))}
+                  </Flex>
+               ))}
+
                <Flex
-                  css={{gap: '$5', w: '250px'}}
-                  direction={'column'}
-                  align={'center'}
+                  css={{
+                     flexDirection: 'column',
+                     gap: '$3',
+                     minWidth: '200px',
+                  }}
                >
-                  <Text h5>Resources</Text>
-                  <Box as={'ul'} css={{gap: '$5', listStyle: 'none'}}>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           First Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Second Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Third Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Forth Link
-                        </Text>
-                     </Box>
-                  </Box>
-               </Flex>
-               <Flex
-                  css={{gap: '$5', w: '250px'}}
-                  direction={'column'}
-                  align={'center'}
-               >
-                  <Text h5>Contact</Text>
-                  <Box as={'ul'} css={{gap: '$5', listStyle: 'none'}}>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           First Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Second Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Third Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Forth Link
-                        </Text>
-                     </Box>
-                  </Box>
-               </Flex>
-               <Flex
-                  css={{gap: '$5', w: '250px'}}
-                  direction={'column'}
-                  align={'center'}
-               >
-                  <Text h5>Legal</Text>
-                  <Box as={'ul'} css={{gap: '$5', listStyle: 'none'}}>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           First Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Second Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Third Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Forth Link
-                        </Text>
-                     </Box>
-                  </Box>
-               </Flex>
-               <Flex
-                  css={{gap: '$5', w: '250px'}}
-                  direction={'column'}
-                  align={'center'}
-               >
-                  <Text h5>Press</Text>
-                  <Box as={'ul'} css={{gap: '$5', listStyle: 'none'}}>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           First Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Second Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Third Link
-                        </Text>
-                     </Box>
-                     <Box as={'li'}>
-                        <Text span css={{color: '$accents8'}}>
-                           Forth Link
-                        </Text>
-                     </Box>
-                  </Box>
+                  <Text
+                     span
+                     css={{
+                        color: '#ffffff',
+                        fontWeight: '$semibold',
+                        fontSize: '$sm',
+                        letterSpacing: '0.1em',
+                     }}
+                  >
+                     联系
+                  </Text>
+                  <Text
+                     span
+                     css={{
+                        color: '#8aa1c1',
+                        fontSize: '$sm',
+                        lineHeight: '1.7',
+                     }}
+                  >
+                     电话：18665355986
+                     <br />
+                     邮箱：ganqihui@phaeray.com
+                     <br />
+                     地址：深圳市宝安区西乡华源科技创新园B座1区502
+                  </Text>
                </Flex>
             </Flex>
-            <Box
+
+            <Divider css={{my: '$10', backgroundColor: '#1e3a5f'}} />
+
+            <Flex
                css={{
-                  'px': '$10',
-                  '@md': {
-                     px: '$56',
-                  },
+                  gap: '$6',
+                  flexWrap: 'wrap',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
                }}
             >
-               <Divider
-                  css={{
-                     mt: '$14',
-                     display: 'flex',
-                     justifyContent: 'center',
-                  }}
-               />
-               <Flex
-                  //   justify={'between'}
-                  align={'center'}
-                  wrap={'wrap'}
-                  css={{
-                     'pt': '$8',
-                     'gap': '$10',
-                     'justifyContent': 'center',
-                     '@md': {
-                        justifyContent: 'space-between',
-                     },
-                  }}
+               <Text
+                  span
+                  css={{color: '#8aa1c1', fontSize: '$xs'}}
                >
-                  <Flex
-                     css={{
-                        gap: '$10',
-                     }}
-                     wrap={'wrap'}
-                  >
-                     <AcmeLogo />
-                     <AcmeLogo />
-                     <AcmeLogo />
-                     <AcmeLogo />
-                  </Flex>
-                  <Flex
-                     css={{
-                        gap: '$6',
-                     }}
-                  >
-                     <Text span css={{color: '$accents8'}}>
-                        Terms of Service
-                     </Text>
-                     <Text span css={{color: '$accents8'}}>
-                        Privacy Policy
-                     </Text>
-                  </Flex>
-                  <Flex
-                     css={{
-                        gap: '$6',
-                     }}
-                  >
-                     <Text span css={{color: '$accents8'}}>
-                        © Copyright 2021 Acme Inc.
-                     </Text>
-                  </Flex>
+                  © {new Date().getFullYear()} 深圳市辉锐信息科技有限公司 版权所有
+               </Text>
+               <Flex css={{gap: '$6'}}>
+                  <a href="#" style={{fontSize: '0.8125rem'}}>
+                     服务条款
+                  </a>
+                  <a href="#" style={{fontSize: '0.8125rem'}}>
+                     隐私政策
+                  </a>
                </Flex>
-            </Box>
+            </Flex>
          </Box>
-      </Flex>
+      </Box>
    );
 };

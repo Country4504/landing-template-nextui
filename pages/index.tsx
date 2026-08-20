@@ -2,17 +2,15 @@ import type {NextPage} from 'next';
 import {Nav} from '../components/navbar/navbar';
 import {Layout} from '../components/navbar/layout';
 import {Hero} from '../components/hero';
+import {Services} from '../components/services';
+import {Solutions} from '../components/solutions';
+import {Professional} from '../components/professional';
+import {ServiceProcess} from '../components/service-process';
+import {Business} from '../components/business';
+import {Contact} from '../components/contact';
 import {Trusted} from '../components/trusted';
-import {Box} from '../components/styles/box';
-import {Features1} from '../components/features1';
-import {Features2} from '../components/features2';
-import {Features3} from '../components/features3';
-import {Testimonials} from '../components/tesminonials';
-import {Statistics} from '../components/statistics';
-import {Plans} from '../components/plans';
-import {Faq} from '../components/faq';
-import {Trial} from '../components/trial';
 import {Footer} from '../components/footer';
+import {Box} from '../components/styles/box';
 
 const Home: NextPage = () => {
    return (
@@ -20,15 +18,13 @@ const Home: NextPage = () => {
          <Nav />
          <Box as="main">
             <Hero />
+            <Services />
+            <Solutions />
+            <Professional />
+            <ServiceProcess />
+            <Business />
+            <Contact />
             <Trusted />
-            <Features1 />
-            <Features2 />
-            <Features3 />
-            <Testimonials />
-            <Statistics />
-            <Plans />
-            <Faq />
-            <Trial />
             <Footer />
          </Box>
       </Layout>
